@@ -11,8 +11,8 @@ export interface Prefs {
   hiddenTabs: string[]
 }
 
-export const DEFAULT_PREFS: Prefs = { theme: 'dark', accent: '#6c63ff', dailyGoal: 6, defaultView: 'week', startHour: 8, hiddenTabs: [] }
-export const ACCENTS = ['#6c63ff', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#f97316', '#ec4899', '#a855f7']
+export const DEFAULT_PREFS: Prefs = { theme: 'dark', accent: '#ff6b35', dailyGoal: 6, defaultView: 'week', startHour: 8, hiddenTabs: [] }
+export const ACCENTS = ['#ff6b35', '#ffc93c', '#34d399', '#4db5ff', '#6c63ff', '#a78bfa', '#ff6fae', '#f97316']
 
 const read = (k: string): string | null => { try { return localStorage.getItem(k) } catch { return null } }
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* ignore */ } }

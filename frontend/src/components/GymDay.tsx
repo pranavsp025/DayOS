@@ -78,7 +78,7 @@ export default function DayView({ date, day, list, kg, weekDays, hasWork, ops, o
           <p className="text-xs text-muted">{format(parse(date), 'EEEE, d MMM')}</p>
         </div>
         <button title="Mark all sets done" onClick={() => list.forEach((x) => ops.setEx(x.id, { sets: x.sets.map((s) => ({ ...s, done: !allDone })) }))}
-          className={`grid h-10 w-10 place-items-center rounded-full transition ${allDone ? 'bg-accent text-white shadow-lg shadow-accent/40' : 'border border-line text-muted hover:text-fg'}`}><Check size={18} /></button>
+          className={`grid h-10 w-10 place-items-center rounded-full transition ${allDone ? 'bg-fg text-bg' : 'border border-line text-muted hover:text-fg'}`}><Check size={18} /></button>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">

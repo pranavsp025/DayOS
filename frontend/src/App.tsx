@@ -153,25 +153,22 @@ export default function App() {
   const title = view === 'day' ? format(cursor, 'EEEE, d MMMM') : format(cursor, 'MMMM')
 
   return (
-    <div className="relative flex h-full overflow-hidden">
-      {/* soft background glow */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-accent/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-fuchsia-500/10 blur-3xl" />
-
+    <div className="relative flex h-full flex-col overflow-hidden">
       <Rail dark={dark} toggleTheme={toggleTheme} onAdd={() => { setPage('calendar'); openNew() }} page={page} setPage={setPage} onSearch={() => setPalette(true)} />
       <CommandPalette open={palette} setOpen={setPalette} setPage={setPage} dark={dark} toggleTheme={toggleTheme}
         logWork={(id) => { setPage('calendar'); openNew(undefined, undefined, id) }} />
 
+      <div className="flex min-h-0 flex-1">
       {page === 'dashboard' ? (
-        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-3"><Dashboard goTo={setPage} /></main>
+        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4"><Dashboard goTo={setPage} /></main>
       ) : page === 'transcripts' ? (
-        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-3"><Transcripts /></main>
+        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4"><Transcripts /></main>
       ) : page === 'settings' ? (
-        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-3"><Settings onThemeChange={setThemeMode} /></main>
+        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4"><Settings onThemeChange={setThemeMode} /></main>
       ) : page === 'gym' ? (
-        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-3"><Gym /></main>
+        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4"><Gym /></main>
       ) : page === 'links' ? (
-        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-3"><LinkBoard /></main>
+        <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4"><LinkBoard /></main>
       ) : (<>
       <SidePanel
         cursor={cursor} setCursor={setCursor} tasks={tasks} tags={tags} logs={logs} stats={stats}
@@ -179,10 +176,10 @@ export default function App() {
         onTaskClick={(t) => openNew(undefined, undefined, t.id)}
       />
 
-      <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:p-6 md:pl-2">
+      <main className="relative z-10 flex min-w-0 flex-1 flex-col animate-page p-3 pb-20 md:px-6 md:pb-6 md:pt-4 lg:pl-2">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm text-muted">{format(cursor, 'yyyy')}</p>
+            <p className="eyebrow">{format(cursor, 'yyyy')}</p>
             <div className="flex items-center gap-3">
               <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
               <button className="btn-ghost !p-1.5" onClick={() => step(-1)}><ChevronLeft size={20} /></button>
@@ -194,13 +191,13 @@ export default function App() {
             {stats && (
               <div className="rounded-xl border border-line bg-panel px-4 py-2 text-sm">
                 <span className="text-muted">Total </span>
-                <span className="font-semibold text-accent">{stats.total}h</span>
+                <span className="font-semibold">{stats.total}h</span>
               </div>
             )}
             <div className="flex rounded-xl border border-line bg-panel p-1">
               {(['month', 'week', 'day'] as View[]).map((v) => (
                 <button key={v} onClick={() => setView(v)}
-                  className={`rounded-lg px-4 py-1.5 text-sm capitalize transition-colors ${view === v ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+                  className={`rounded-lg px-4 py-1.5 text-sm capitalize transition-colors ${view === v ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
                   {v}
                 </button>
               ))}
@@ -235,6 +232,7 @@ export default function App() {
         </div>
       </main>
       </>)}
+      </div>
 
       {hover && !modal && !drop && <HoverCard {...hover} />}
       {drop && (

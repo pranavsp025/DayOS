@@ -52,8 +52,8 @@ export default function MonthView({ cursor, events, onDayClick, onEventClick, on
                     onDragEnd={() => { setDragEv(null); setOver(null) }}
                     onMouseEnter={(m) => onHover({ ev: e, rect: m.currentTarget.getBoundingClientRect() })} onMouseLeave={() => onHover(null)}
                     onClick={(ev) => { ev.stopPropagation(); onEventClick(e) }}
-                    className="flex items-center gap-1.5 truncate rounded-md px-1.5 py-0.5 text-left text-[11px] transition hover:brightness-125"
-                    style={{ background: blend(e.colors, 22) }}>
+                    className="deep flex items-center gap-1.5 truncate rounded-md px-1.5 py-0.5 text-left text-[11px] transition hover:brightness-125"
+                    style={{ background: blend(e.colors, 36) }}>
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${e.live ? 'animate-pulse' : ''}`} style={{ background: bands(e.colors, '90deg') }} />
                     <span className="truncate">{e.title}</span>
                     <span className="ml-auto shrink-0 text-[10px] text-muted">{format(e.start, 'HH:mm')}</span>

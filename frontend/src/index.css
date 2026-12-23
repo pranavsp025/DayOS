@@ -3,24 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f4f4f8;
+  --bg: #f3f1ed;
   --panel: #ffffff;
-  --card: #f7f7fb;
-  --hover: #ececf4;
-  --line: #e4e4ee;
-  --fg: #1b1b26;
-  --muted: #7c7c92;
-  --accent: #6c63ff;
+  --card: #f5f3ef;
+  --hover: #eae7e1;
+  --line: #e4e0d9;
+  --fg: #171513;
+  --muted: #77716a;
+  --accent: #ff6b35;
+  /* tile colours: the `tile` utility paints a deep shade of them */
+  --sun: #ffd04f; --iris: #a996ff; --flame: #ff7f50; --rose: #ff7ab6; --sky: #5cbcff;
 }
 .dark {
-  --bg: #13131b;
-  --panel: #1a1a24;
-  --card: #22222e;
-  --hover: #2a2a38;
-  --line: #2c2c3a;
-  --fg: #ececf4;
-  --muted: #8a8aa3;
-  --accent: #6c63ff;
+  --bg: #0e0d0c;
+  --panel: #191817;
+  --card: #232120;
+  --hover: #2e2b29;
+  --line: #2b2927;
+  --fg: #f6f3ef;
+  --muted: #96908a;
+}
+/* dark ink on a bright surface: everything inside picks up these colours, in both themes */
+.ink {
+  --fg: #171310; --muted: rgb(23 19 16 / .68); --card: rgb(255 255 255 / .28); --hover: rgb(255 255 255 / .42);
+  --line: rgb(23 19 16 / .14); --bg: #fffaf3; --accent: #171310;
+  color: var(--fg); color-scheme: light;
+}
+/* light ink on a deep coloured surface, in both themes; set --tile to the bright colour it is a shade of */
+.deep {
+  --fg: #f6f3ef; --muted: rgb(246 243 239 / .64); --card: rgb(255 255 255 / .07); --hover: rgb(255 255 255 / .13);
+  --line: rgb(255 255 255 / .1); --bg: #12100f; --accent: var(--tile, #ff6b35);
+  color: var(--fg); color-scheme: dark;
 }
 
 @theme inline {
@@ -32,8 +45,14 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius-md: .5rem; --radius-lg: .7rem; --radius-xl: .95rem; --radius-2xl: 1.4rem; --radius-3xl: 1.75rem;
 }
+@utility tile { background: color-mix(in oklab, var(--tile) 26%, #12100f) linear-gradient(180deg, rgb(255 255 255 / .04), transparent 60%); border-color: color-mix(in oklab, var(--tile) 34%, #12100f); }
+@utility eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+/* progress drawn as dashes */
+@utility dashes { mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%); }
 
 html, body, #root { height: 100%; }
 body { @apply bg-bg text-fg font-sans antialiased; color-scheme: light; }
@@ -44,12 +63,11 @@ body { @apply bg-bg text-fg font-sans antialiased; color-scheme: light; }
          placeholder:text-muted/70 hover:border-muted/40 focus:border-accent focus:bg-panel focus:ring-4 focus:ring-accent/15;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer select-none
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer select-none
          disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-px hover:shadow-xl hover:shadow-accent/35 hover:brightness-110;
-  background-image: linear-gradient(180deg, rgb(255 255 255 / .14), transparent);
+  @apply btn bg-fg text-bg hover:-translate-y-px hover:opacity-90;
 }
 @utility btn-ghost { @apply btn hover:bg-hover text-muted hover:text-fg; }
 @utility skeleton {
@@ -72,18 +90,19 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
 /* soft top highlight on dark surfaces (background-image so shadows stay intact) */
-.dark .bg-panel { background-image: linear-gradient(180deg, rgb(255 255 255 / .03), transparent 140px); }
+.dark .bg-panel:not(.tile) { background-image: linear-gradient(180deg, rgb(255 255 255 / .025), transparent 140px); }
+h1, h2, h3 { letter-spacing: -.02em; }
 
 /* tooltips: data-tip="…" (desktop pointers only) */
 @media (hover: hover) and (min-width: 768px) {
   [data-tip] { position: relative; }
   [data-tip]::after {
-    content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; z-index: 60; pointer-events: none;
+    content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; z-index: 60; pointer-events: none;
     white-space: nowrap; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 500;
     background: var(--fg); color: var(--bg); box-shadow: 0 8px 24px -8px rgb(0 0 0 / .4);
-    opacity: 0; transform: translate(-6px, -50%); transition: opacity .15s, transform .15s;
+    opacity: 0; transform: translate(-50%, -6px); transition: opacity .15s, transform .15s;
   }
-  [data-tip]:hover::after { opacity: 1; transform: translate(0, -50%); transition-delay: .25s; }
+  [data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s; }
 }
 
 /* theme switch: circular reveal from the click point (View Transitions API) */

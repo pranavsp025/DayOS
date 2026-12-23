@@ -79,7 +79,7 @@ export default function TimeGrid({ days, events, onCreate, onEventClick, onHover
           return (
             <div key={+d} className="group flex-1 py-3 text-center">
               <p className="text-xs text-muted">{format(d, 'EEE')}</p>
-              <p className={`mx-auto mt-1 grid h-8 w-8 place-items-center rounded-lg text-lg font-semibold ${isToday(d) ? 'bg-accent text-white shadow-md shadow-accent/30' : ''}`}>
+              <p className={`mx-auto mt-1 grid h-8 w-8 place-items-center rounded-lg text-lg font-semibold ${isToday(d) ? 'bg-fg text-bg' : ''}`}>
                 {format(d, 'd')}
               </p>
               <p className="mt-1 h-4 text-[10px] text-muted">{t > 0 ? hrs(t) : ''}</p>
@@ -129,16 +129,16 @@ export default function TimeGrid({ days, events, onCreate, onEventClick, onHover
                     <button key={ev.key}
                       onMouseDown={(e) => startMove(e, ev)}
                       onMouseEnter={(m) => !mv && onHover({ ev, rect: m.currentTarget.getBoundingClientRect() })} onMouseLeave={() => onHover(null)}
-                      className={`group absolute z-10 cursor-grab overflow-hidden rounded-lg py-1 pl-2.5 pr-2 text-left text-xs transition hover:z-30 hover:shadow-xl hover:brightness-110 ${dragging ? 'opacity-35' : ''}`}
+                      className={`deep group absolute z-10 cursor-grab overflow-hidden rounded-lg py-1 pl-2.5 pr-2 text-left text-xs transition hover:z-30 hover:shadow-xl hover:brightness-110 ${dragging ? 'opacity-35' : ''}`}
                       style={{
                         top: (startM / 60) * HOUR + 1, height: h - 2,
                         left: `calc(${(col / cols) * 100}% + 2px)`, width: `calc(${100 / cols}% - 4px)`,
-                        background: blend(ev.colors, 28),
+                        background: blend(ev.colors, 36),
                       }}>
                       <span className="absolute inset-y-0 left-0 w-[4px]" style={{ background: bands(ev.colors) }} />
                       <p className="flex items-center gap-1 truncate font-medium">
                         {ev.live && <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-rose-500" />}
-                        {ev.status && <span className="h-2 w-2 shrink-0 rounded-full ring-2 ring-black/20" style={{ background: STATUS_COLOR[ev.status] }} />}
+                        {ev.status && <span className="ml-px h-2 w-2 shrink-0 rounded-full ring-1 ring-black/40" style={{ background: STATUS_COLOR[ev.status] }} />}
                         {ev.title}
                       </p>
                       {h > 34 && <p className="truncate text-[10px] text-muted">{format(ev.start, 'HH:mm')} – {format(ev.end, 'HH:mm')}</p>}
@@ -147,10 +147,10 @@ export default function TimeGrid({ days, events, onCreate, onEventClick, onHover
                 })}
 
                 {ghost && (
-                  <div className="pointer-events-none absolute inset-x-1 z-40 rounded-lg border-2 border-dashed px-2 py-1 text-xs font-medium shadow-2xl"
+                  <div className="pointer-events-none deep absolute inset-x-1 z-40 rounded-lg border-2 border-dashed px-2 py-1 text-xs font-medium shadow-2xl"
                     style={{
                       top: (ghost.start / 60) * HOUR, height: Math.max((Math.min(ghost.dur, 1440 - ghost.start) / 60) * HOUR, 20),
-                      borderColor: ghost.ev.color, background: blend(ghost.ev.colors, 40),
+                      borderColor: ghost.ev.color, background: blend(ghost.ev.colors, 48),
                     }}>
                     <p className="truncate">{ghost.ev.title}</p>
                     <p className="text-[10px] text-muted">

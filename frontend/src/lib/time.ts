@@ -33,8 +33,8 @@ export const bands = (colors: string[], dir = '180deg', mix?: number) => {
 }
 /** Soft blend for block backgrounds. */
 export const blend = (colors: string[], mix: number) =>
-  colors.length === 1 ? `color-mix(in srgb, ${colors[0]} ${mix}%, var(--panel))`
-    : `linear-gradient(120deg, ${colors.map((x) => `color-mix(in srgb, ${x} ${mix}%, var(--panel))`).join(', ')})`
+  colors.length === 1 ? `color-mix(in oklab, ${colors[0]} ${mix}%, #12100f)`
+    : `linear-gradient(120deg, ${colors.map((x) => `color-mix(in oklab, ${x} ${mix}%, #12100f)`).join(', ')})`
 
 export const STATUS_COLOR = { pending: '#ef4444', in_progress: '#eab308', done: '#22c55e' } as const
 export const STATUS_LABEL = { pending: 'Pending', in_progress: 'In progress', done: 'Done' } as const

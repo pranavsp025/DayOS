@@ -100,7 +100,7 @@ function DateButton({ value, onPick }: { value: Date; onPick: (d: Date) => void 
             {days.map((d) => (
               <button key={+d} type="button" onClick={() => { onPick(d); setOpen(false) }}
                 className={`mx-auto grid h-8 w-8 place-items-center rounded-lg transition-colors
-                  ${isSameDay(d, value) ? 'bg-accent text-white shadow-md shadow-accent/30'
+                  ${isSameDay(d, value) ? 'bg-fg text-bg'
                     : isToday(d) ? 'font-semibold text-accent ring-1 ring-accent/50'
                     : isSameMonth(d, month) ? 'hover:bg-hover' : 'text-muted/40 hover:bg-hover'}`}>
                 {format(d, 'd')}
@@ -157,7 +157,7 @@ function TimeSelect({ label, value, onPick, from }: { label: string; value: numb
             return (
               <button key={m} type="button" data-sel={sel} onMouseDown={(e) => e.preventDefault()}
                 onClick={() => { onPick(m % 1440); setOpen(false) }}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm tabular-nums transition-colors ${sel ? 'bg-accent text-white' : 'hover:bg-hover'}`}>
+                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm tabular-nums transition-colors ${sel ? 'bg-fg text-bg' : 'hover:bg-hover'}`}>
                 {fmtM(m % 1440)}
                 {from !== undefined && <span className={`text-[10px] ${sel ? 'text-white/70' : 'text-muted'}`}>{hrs((m - base) / 60)}</span>}
               </button>

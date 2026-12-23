@@ -66,7 +66,7 @@ export default function Transcripts() {
     <div className="flex h-full min-h-0 flex-col">
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-muted">{meetings.length} recordings · {hrs(totalH)} total</p>
+          <p className="eyebrow">{meetings.length} recordings · {hrs(totalH)} total</p>
           <h1 className="text-3xl font-bold tracking-tight">Transcripts</h1>
         </div>
         <label className="flex w-full max-w-xs items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-sm focus-within:border-accent">

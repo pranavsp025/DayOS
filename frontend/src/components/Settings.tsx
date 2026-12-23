@@ -41,7 +41,7 @@ export default function Settings({ onThemeChange }: { onThemeChange: (m: ThemeMo
     <div className="flex h-full min-h-0 flex-col">
       <header className="mb-5 flex items-end justify-between">
         <div>
-          <p className="text-sm text-muted">Preferences</p>
+          <p className="eyebrow">Preferences</p>
           <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
         </div>
         {saved && <span className="flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-400"><Check size={13} />{saved}</span>}
@@ -72,7 +72,7 @@ export default function Settings({ onThemeChange }: { onThemeChange: (m: ThemeMo
           </Section>
 
           {/* Work */}
-          <Section title="Tabs" hint="Choose which tabs appear in the sidebar · saved in this browser">
+          <Section title="Tabs" hint="Choose which tabs appear in the navigation · saved in this browser">
             <div className="flex flex-wrap gap-2">
               {TABS.filter((t) => t.page !== 'settings').map(({ icon: Icon, label, page }) => {
                 const on = !prefs.hiddenTabs.includes(page!)
@@ -240,7 +240,7 @@ function Segmented<T extends string>({ value, onChange, options }: { value: T; o
     <div className="flex rounded-xl bg-card p-1 text-sm">
       {options.map(([v, l]) => (
         <button key={v} onClick={() => onChange(v)}
-          className={`flex items-center gap-1.5 rounded-lg px-3 py-1 transition-colors ${value === v ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+          className={`flex items-center gap-1.5 rounded-lg px-3 py-1 transition-colors ${value === v ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
           {l}
         </button>
       ))}

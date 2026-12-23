@@ -52,7 +52,7 @@ function MiniCal({ cursor, setCursor }: Pick<Props, 'cursor' | 'setCursor'>) {
         {days.map((d) => (
           <button key={+d} onClick={() => setCursor(d)}
             className={`mx-auto grid h-8 w-8 place-items-center rounded-lg transition-colors
-              ${isSameDay(d, cursor) ? 'bg-accent text-white shadow-md shadow-accent/30'
+              ${isSameDay(d, cursor) ? 'bg-fg text-bg'
                 : isToday(d) ? 'text-accent font-semibold ring-1 ring-accent/50'
                 : isSameMonth(d, month) ? 'hover:bg-hover' : 'text-muted/40 hover:bg-hover'}`}>
             {format(d, 'd')}
@@ -77,7 +77,7 @@ function TaskList({ tasks, logs, tagColor, onTaskChange, onTaskClick }: Props) {
       <div className="mb-3 flex gap-1 rounded-xl bg-card p-1 text-xs">
         {STATUS.map((s) => (
           <button key={s.key} onClick={() => setFilter(s.key)}
-            className={`flex-1 rounded-lg py-1 transition-colors ${filter === s.key ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+            className={`flex-1 rounded-lg py-1 transition-colors ${filter === s.key ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
             {s.label}
           </button>
         ))}

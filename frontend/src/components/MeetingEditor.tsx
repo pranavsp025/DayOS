@@ -71,7 +71,7 @@ export default function MeetingEditor({ meeting: m, onClose, onSaved }: Props) {
       <div className="flex rounded-xl bg-card p-1 text-xs">
         {([['transcript', 'Transcript', FileText], ['minutes', 'Minutes', Sparkles]] as const).map(([k, label, Icon]) => (
           <button key={k} onClick={() => setTab(k)}
-            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 transition-colors ${tab === k ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 transition-colors ${tab === k ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
             <Icon size={13} /> {label}{k === 'minutes' && m.minutes && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />}
           </button>
         ))}
@@ -97,7 +97,7 @@ export default function MeetingEditor({ meeting: m, onClose, onSaved }: Props) {
             <div className="ml-auto flex rounded-lg bg-card p-0.5 text-[11px]">
               {(['edited', 'original'] as const).map((v) => (
                 <button key={v} onClick={() => { setVersion(v); if (v === 'original') setEditing(false) }}
-                  className={`rounded-md px-2 py-0.5 capitalize transition-colors ${version === v ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+                  className={`rounded-md px-2 py-0.5 capitalize transition-colors ${version === v ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
                   {v}
                 </button>
               ))}

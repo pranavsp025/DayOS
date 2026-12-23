@@ -59,7 +59,7 @@ export default function LinkBoard() {
     <div className="flex h-full flex-col">
       <header className="mb-5 flex items-end justify-between">
         <div>
-          <p className="text-sm text-muted">{items.length} saved</p>
+          <p className="eyebrow">{items.length} saved</p>
           <h1 className="text-3xl font-bold tracking-tight">Links</h1>
         </div>
         <button className="btn-primary" onClick={() => setAdding(true)}><Plus size={16} /> Add link</button>

@@ -133,7 +133,7 @@ export default function Gym() {
         {(['Day', 'Week'] as const).map((v) => {
           const on = (v === 'Day') === !!open
           return <button key={v} onClick={() => setOpen(v === 'Week' ? null : weekDays.some((d) => key(d) === today) ? today : key(week))}
-            className={`rounded-full px-6 py-1.5 transition ${on ? 'bg-accent font-medium text-white shadow' : 'text-muted hover:text-fg'}`}>{v}</button>
+            className={`rounded-full px-6 py-1.5 transition ${on ? 'bg-fg font-medium text-bg' : 'text-muted hover:text-fg'}`}>{v}</button>
         })}
       </div>
     </div>
@@ -267,7 +267,7 @@ export default function Gym() {
                 <form onSubmit={(e) => { e.preventDefault(); const f = e.currentTarget.elements.namedItem('n') as HTMLInputElement; addEx(k, f.value); f.value = '' }}
                   className="flex items-center gap-1">
                   <input name="n" list={`gym-list-${k}`} placeholder="Add exercise…" className="input py-1.5 text-xs" />
-                  <button className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-white"><Plus size={15} /></button>
+                  <button className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-fg text-bg"><Plus size={15} /></button>
                   <datalist id={`gym-list-${k}`}>
                     {[...ALL_EX].sort((a, b) => +day.focus.includes(b[1]) - +day.focus.includes(a[1])).map(([n, m]) => <option key={n} value={n}>{m}</option>)}
                   </datalist>

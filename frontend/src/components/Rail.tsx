@@ -24,30 +24,32 @@ export default function Rail({ dark, toggleTheme, onAdd, page, setPage, onSearch
   }, [])
   useEffect(() => { if (hidden.includes(page)) setPage(TABS.find((t) => !hidden.includes(t.page!))?.page ?? 'settings') }, [hidden, page, setPage])
   return (
-    <nav className="fixed inset-x-2 bottom-2 z-40 flex h-14 items-center justify-around rounded-2xl border border-line bg-panel/95 px-1 backdrop-blur md:relative md:inset-auto md:z-30 md:m-3 md:mr-0 md:h-auto md:w-16 md:flex-col md:justify-start md:gap-2 md:px-0 md:py-5">
-      <span role="img" aria-label="Logo" title="DayOS" data-tip="DayOS"
-        className="mb-6 hidden h-10 w-10 md:block bg-fg transition-all duration-300 hover:scale-110 hover:bg-accent"
-        style={{ WebkitMask: `url(${logo}) center / contain no-repeat`, mask: `url(${logo}) center / contain no-repeat` }} />
-      {TABS.filter((t) => !hidden.includes(t.page!)).map(({ icon: Icon, label, page: target }) => {
-        const active = target === page
-        return (
-        <button key={label} data-tip={label} aria-label={label} aria-current={active ? 'page' : undefined} onClick={() => target && setPage(target)} disabled={!target}
-          className={`group relative grid h-11 w-11 place-items-center rounded-xl transition-all duration-200 md:before:absolute md:before:-left-3 md:before:h-6 md:before:w-1 md:before:rounded-r-full md:before:bg-accent md:before:transition-transform md:before:duration-300 ${active ? 'bg-accent/15 text-accent md:before:scale-y-100' : 'text-muted hover:bg-hover hover:text-fg md:before:scale-y-0'}`}>
-          <Icon size={20} className={active ? 'icon-pop' : 'transition-transform group-hover:scale-110'} />
-          {active && <span className="absolute -bottom-1 h-1 w-1 rounded-full bg-accent md:hidden" />}
-        </button>
-      )})}
-      <button onClick={onSearch} data-tip="Search  ·  Ctrl K" aria-label="Search"
-        className="grid h-11 w-11 md:mt-4 place-items-center rounded-xl text-muted transition-colors hover:bg-hover hover:text-fg">
-        <Search size={20} />
+    <nav className="fixed inset-x-2 bottom-2 z-40 flex h-14 items-center justify-around rounded-full border border-line bg-panel/95 px-1 backdrop-blur md:static md:z-30 md:h-auto md:justify-start md:gap-3 md:border-0 md:bg-transparent md:bg-none md:px-6 md:pt-4 md:backdrop-blur-none">
+      <span className="hidden items-center gap-2 text-lg font-bold tracking-tight md:flex">
+        <span aria-hidden className="h-8 w-8 bg-fg" style={{ WebkitMask: `url(${logo}) center / contain no-repeat`, mask: `url(${logo}) center / contain no-repeat` }} />DayOS
+      </span>
+      <div className="contents md:flex md:rounded-full md:border md:border-line md:bg-panel md:p-1">
+        {TABS.filter((t) => !hidden.includes(t.page!)).map(({ icon: Icon, label, page: target }) => {
+          const active = target === page
+          return (
+            <button key={label} aria-label={label} title={label} aria-current={active ? 'page' : undefined} onClick={() => target && setPage(target)} disabled={!target}
+              className={`flex h-11 min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-200 md:h-9 md:px-3.5 ${active ? 'bg-fg text-bg' : 'text-muted hover:bg-hover hover:text-fg'}`}>
+              <Icon size={17} className={active ? 'icon-pop' : ''} /><span className="hidden lg:inline">{label}</span>
+            </button>
+          )
+        })}
+      </div>
+      <button onClick={onSearch} aria-label="Search" title="Search (Ctrl K)"
+        className="grid h-11 w-11 place-items-center rounded-full text-muted hover:text-fg md:ml-auto md:flex md:h-10 md:w-auto md:gap-2 md:border md:border-line md:bg-panel md:px-3.5 md:text-sm md:hover:bg-hover">
+        <Search size={17} /><kbd className="hidden font-mono text-[11px] md:inline">Ctrl K</kbd>
       </button>
-      <button onClick={onAdd} data-tip="Log work" aria-label="Log work"
-        className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-white shadow-lg shadow-accent/30 transition-all duration-200 hover:-translate-y-0.5 hover:rotate-90 hover:shadow-xl hover:shadow-accent/40">
-        <Plus size={22} />
+      <button onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme"
+        className="hidden h-10 w-10 place-items-center rounded-full border border-line bg-panel text-muted hover:bg-hover hover:text-fg md:grid">
+        <span key={String(dark)} className="icon-pop">{dark ? <Sun size={17} /> : <Moon size={17} />}</span>
       </button>
-      <button onClick={toggleTheme} data-tip="Toggle theme" aria-label="Toggle theme"
-        className="hidden h-11 w-11 md:mt-auto md:grid place-items-center rounded-xl text-muted transition-colors hover:bg-hover hover:text-fg">
-        <span key={String(dark)} className="icon-pop">{dark ? <Sun size={20} /> : <Moon size={20} />}</span>
+      <button onClick={onAdd} aria-label="Log work" title="Log work"
+        className="ink grid h-11 w-11 place-items-center rounded-full bg-[#ff7f50] font-semibold hover:brightness-110 md:flex md:h-10 md:w-auto md:gap-1.5 md:px-4 md:text-sm">
+        <Plus size={18} /><span className="hidden md:inline">Log work</span>
       </button>
     </nav>
   )

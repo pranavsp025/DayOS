@@ -113,7 +113,7 @@ export default function EventModal({ state, tasks, tags, onClose, onSaved }: Pro
               <div className="flex gap-1 rounded-xl bg-card p-1 text-xs">
                 {(['pending', 'in_progress', 'done'] as Status[]).map((s) => (
                   <button key={s} onClick={() => setStatus(s)}
-                    className={`flex-1 rounded-lg py-1.5 capitalize transition-colors ${status === s ? 'bg-accent text-white' : 'text-muted hover:text-fg'}`}>
+                    className={`flex-1 rounded-lg py-1.5 capitalize transition-colors ${status === s ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>
                     {s.replace('_', ' ')}
                   </button>
                 ))}

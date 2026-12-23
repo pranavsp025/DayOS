@@ -75,7 +75,7 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
     <div className="flex h-full min-h-0 flex-col">
       <header className="mb-5 flex items-end justify-between">
         <div>
-          <p className="text-sm text-muted">{format(now, 'EEEE, d MMMM')}</p>
+          <p className="eyebrow">{format(now, 'EEEE, d MMMM')}</p>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
         </div>
       </header>
@@ -86,13 +86,13 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
         <div className="stagger flex min-w-0 flex-col gap-4">
           <div className="stagger grid grid-cols-1 gap-4 lg:grid-cols-3">
             {/* timer */}
-            <Card className="flex flex-col items-center text-center">
+            <Card tile="--sun" className="flex flex-col items-center text-center">
               <p className="truncate text-lg font-semibold">{current?.title ?? 'No open tasks'}</p>
               <p className="h-5 text-xs text-muted">{current?.tags.join(' · ')}</p>
               <button disabled={!current} onClick={() => (timer ? stopTimer() : current && startTimer(current))}
                 title={timer ? 'Stop & save as time block' : 'Start timer'}
                 className={`my-5 grid h-24 w-24 place-items-center rounded-full text-white transition hover:scale-105 disabled:opacity-40
-                  ${timer ? 'bg-gradient-to-br from-orange-500 to-rose-600 shadow-[0_0_40px_-4px] shadow-rose-500/60' : 'bg-gradient-to-br from-accent to-fuchsia-500 shadow-[0_0_40px_-8px] shadow-accent/60'}`}>
+                  ${timer ? 'bg-rose-600' : 'bg-accent !text-bg'}`}>
                 {timer ? <Pause size={34} fill="currentColor" /> : <Play size={34} fill="currentColor" className="ml-1" />}
               </button>
               <div className="grid w-full grid-cols-2 divide-x divide-line rounded-xl bg-card py-2.5 text-xs">
@@ -105,13 +105,13 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
                   <p className="mt-0.5 font-semibold tabular-nums">{clock(goal * 3600)}</p>
                 </button>
               </div>
-              <div className="mt-3 h-1.5 w-full rounded-full bg-card">
-                <div className="h-full rounded-full bg-gradient-to-r from-accent to-fuchsia-500 transition-all" style={{ width: `${Math.min(100, (todayH / goal) * 100)}%` }} />
+              <div className="dashes mt-4 h-1.5 w-full bg-card">
+                <div className="h-full bg-accent transition-all" style={{ width: `${Math.min(100, (todayH / goal) * 100)}%` }} />
               </div>
             </Card>
 
             {/* today's tasks */}
-            <Card>
+            <Card tile="--iris">
               <CardHead title="Open tasks" count={openTasks.length} action="Calendar" onAction={() => goTo('calendar')} />
               <div className="-mr-2 flex max-h-56 flex-col gap-2 overflow-y-auto pr-2">
                 {openTasks.length === 0 && <Empty>All caught up ✨</Empty>}
@@ -120,14 +120,14 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
                   return (
                     <div key={t.id} className={`flex items-center gap-3 rounded-xl p-2.5 transition-colors ${running ? 'bg-rose-500/10 ring-1 ring-rose-500/40' : 'bg-card hover:bg-hover'}`}>
                       <button onClick={() => (running ? stopTimer() : startTimer(t))}
-                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition ${running ? 'bg-rose-500 text-white' : 'bg-accent/15 text-accent hover:bg-accent hover:text-white'}`}>
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition ${running ? 'bg-rose-500 text-white' : 'bg-accent/15 text-accent hover:bg-fg hover:text-bg'}`}>
                         {running ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" className="ml-0.5" />}
                       </button>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{t.title}</p>
-                        <p className="truncate text-[11px]" style={{ color: tagColor(t.tags[0]) }}>{t.tags.join(' · ') || STATUS_LABEL[t.status]}</p>
+                        <p className="truncate text-[11px] text-muted">{t.tags.join(' · ') || STATUS_LABEL[t.status]}</p>
                       </div>
-                      <button title="Mark done" onClick={() => markDone(t)} className="text-muted transition hover:text-emerald-400"><Check size={16} /></button>
+                      <button title="Mark done" onClick={() => markDone(t)} className="text-muted transition hover:text-fg"><Check size={16} /></button>
                     </div>
                   )
                 })}
@@ -135,15 +135,15 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
             </Card>
 
             {/* today's meetings */}
-            <Card>
+            <Card tile="--flame">
               <CardHead title="Today's meetings" count={meetings.length} />
               <div className="grid grid-cols-2 gap-2">
                 {meetings.slice(0, 3).map((m) => {
                   const live = m.status !== 'done'
                   return (
-                    <div key={m.id} className={`rounded-xl p-3 ${live ? 'bg-rose-500/10 ring-1 ring-rose-500/40' : 'bg-card'}`}>
+                    <div key={m.id} className={`rounded-xl p-3 ${live ? 'bg-hover ring-2 ring-fg' : 'bg-card'}`}>
                       <div className="flex items-center justify-between">
-                        <span className={`text-[10px] font-semibold uppercase ${live ? 'text-rose-400' : 'text-muted'}`}>{live ? '● live' : format(parse(m.start), 'a')}</span>
+                        <span className={`text-[10px] font-semibold uppercase ${live ? 'text-fg' : 'text-muted'}`}>{live ? '● live' : format(parse(m.start), 'a')}</span>
                         <Video size={13} className="text-muted" />
                       </div>
                       <p className="mt-1 text-lg font-semibold tabular-nums">{format(parse(m.start), 'HH:mm')}</p>
@@ -164,13 +164,13 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
               <h3 className="text-lg font-semibold">This week</h3>
               <span className="text-sm text-muted">{format(ws, 'd MMM')} – {format(we, 'd MMM')}</span>
             </div>
-            <div className="mt-3 grid h-[calc(100%-3.25rem)] grid-cols-7 overflow-x-auto border-t border-line" style={{ minWidth: 0 }}>
+            <div className="mt-3 grid h-[calc(100%-3.25rem)] grid-cols-[repeat(7,minmax(150px,1fr))] overflow-x-auto border-t border-line" style={{ minWidth: 0 }}>
               {Array.from({ length: 7 }, (_, i) => addDays(ws, i)).map((d) => {
                 const dayLogs = logs.filter((l) => isSameDay(parse(l.start), d)).sort((a, b) => a.start.localeCompare(b.start))
                 const today = isToday(d)
                 return (
-                  <div key={+d} className={`flex min-w-[150px] flex-col border-r border-line last:border-r-0 ${today ? 'bg-rose-500/[0.06]' : ''}`}>
-                    <div className={`flex items-center justify-between border-b border-line px-3 py-2 text-xs font-semibold uppercase ${today ? 'text-rose-400' : 'text-muted'}`}>
+                  <div key={+d} className={`flex min-w-[150px] flex-col border-r border-line last:border-r-0 ${today ? 'bg-fg/[0.04]' : ''}`}>
+                    <div className={`flex items-center justify-between border-b border-line px-3 py-2 text-xs font-semibold uppercase ${today ? 'text-accent' : 'text-muted'}`}>
                       <span>{format(d, 'EEE d')}</span>
                       <span className="font-normal normal-case">{hrs(stats?.by_day[format(d, 'yyyy-MM-dd')] ?? 0)}</span>
                     </div>
@@ -180,8 +180,8 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
                         const s = parse(l.start), e = parse(l.end)
                         const c = tagColor(t?.tags[0])
                         return (
-                          <div key={l.id} className="rounded-xl border border-line p-2.5 text-xs"
-                            style={{ background: `color-mix(in srgb, ${c} 12%, var(--card))` }}>
+                          <div key={l.id} className="deep rounded-xl p-2.5 text-xs"
+                            style={{ background: `color-mix(in oklab, ${c} 32%, #12100f)` }}>
                             {t && (
                               <span className="flex items-center gap-1.5 text-[10px] text-muted">
                                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: STATUS_COLOR[t.status] }} />{STATUS_LABEL[t.status]}
@@ -191,7 +191,7 @@ export default function Dashboard({ goTo }: { goTo: (p: 'calendar') => void }) {
                             {l.note && <p className="mt-1 line-clamp-2 text-[11px] text-muted">{plain(l.note)}</p>}
                             <p className="mt-2 flex items-center justify-between text-[10px] text-muted">
                               <span>{format(s, 'HH:mm')}–{format(e, 'HH:mm')}</span>
-                              <span className="rounded-md bg-black/20 px-1.5 py-0.5 text-fg">{hrs(durH(s, e))}</span>
+                              <span className="rounded-md bg-card px-1.5 py-0.5 text-fg">{hrs(durH(s, e))}</span>
                             </p>
                           </div>
                         )
@@ -240,7 +240,7 @@ function Activity({ stats, prev, goal, weekStart }: { stats: Stats | null; prev:
             <div key={+d} className="flex flex-1 flex-col items-center gap-1.5" title={`${format(d, 'EEE')}: ${hrs(h)}`}>
               <div className="relative w-full flex-1 overflow-hidden rounded-lg"
                 style={{ background: 'repeating-linear-gradient(135deg, var(--card) 0 4px, transparent 4px 8px)' }}>
-                <div className={`absolute inset-x-0 bottom-0 rounded-lg transition-all ${today ? 'bg-gradient-to-t from-accent to-fuchsia-500' : 'bg-fg/15'}`} style={{ height: `${p}%` }} />
+                <div className={`absolute inset-x-0 bottom-0 rounded-lg transition-all ${today ? 'bg-accent' : 'bg-fg/15'}`} style={{ height: `${p}%` }} />
               </div>
               <span className={`text-[10px] ${today ? 'font-semibold text-accent' : 'text-muted'}`}>{format(d, 'EEEEE')}</span>
               <span className="text-[10px] font-semibold">{p}%</span>
@@ -318,8 +318,9 @@ function UpNext({ logs, taskById, now }: { logs: TimeLog[]; taskById: Map<number
   )
 }
 
-function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-2xl border border-line bg-panel p-5 ${className}`}>{children}</section>
+/** `tile` names a colour variable (see index.css) and turns the card into a deep-coloured tile. */
+function Card({ children, className = '', tile }: { children: React.ReactNode; className?: string; tile?: string }) {
+  return <section style={tile ? { '--tile': `var(${tile})` } as React.CSSProperties : undefined} className={`rounded-2xl border p-5 ${tile ? 'tile deep' : 'border-line bg-panel'} ${className}`}>{children}</section>
 }
 function CardHead({ title, count, action, onAction }: { title: string; count?: number; action?: string; onAction?: () => void }) {
   return (
