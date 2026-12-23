@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Meet Transcriber
+Comment=Record & transcribe calls to the DayOS
+Exec=sh -c 'cd $HOME/test-proj/DayOS/transcriber && .venv/bin/python tray.py'
+Icon=audio-input-microphone
+Terminal=false
+X-GNOME-Autostart-enabled=true

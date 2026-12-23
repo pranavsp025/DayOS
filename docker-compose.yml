@@ -1,0 +1,17 @@
+name: test-proj   # keep Docker container/volume names (data lives in test-proj_db)
+services:
+  backend:
+    build: ./backend
+    ports: ["${BE_PORT:-8000}:8000"]   # transcriber on the host posts here
+    volumes: [db:/data]
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["${FE_PORT:-5173}:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  db:

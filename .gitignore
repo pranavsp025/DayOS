@@ -1,0 +1,41 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# personal data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+*.wav
+*.mp3
+*.m4a
+backend/data*/
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / build
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# models (downloaded on first run)
+transcriber/models/*.onnx
+*.bin
+*.pt
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
